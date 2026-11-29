@@ -91,7 +91,7 @@ Só nomes e descrições, nunca valores.
 
 ## Quando falta PROGRESSO.md
 
-Propor o template mínimo da seção 6 de [docs-vivos.md](../../_compartilhado/docs-vivos.md) e esperar aprovação.
+Propor o template mínimo da seção 6 de [docs-vivos.md](docs-vivos.md) e esperar aprovação.
 
 ## Quando falta ROADMAP.md ou CHANGELOG.md
 

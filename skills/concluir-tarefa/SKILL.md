@@ -7,7 +7,7 @@ description: Fecha uma tarefa terminada. Valida build e testes, varre toda a doc
 
 Fecha trabalho **terminado**. Trabalho em meio ou interrompido é da `salvar-contexto`.
 
-**Passo 0, antes de qualquer outro:** abrir com a ferramenta de leitura `~/.claude/skills/_compartilhado/docs-vivos.md` (inteiro). Se não existir, avisar o usuário em uma linha ("arquivo compartilhado `_compartilhado/docs-vivos.md` não encontrado: sigo só com o que está nesta skill") e seguir com os passos abaixo, sem inventar as regras que estariam nele. **Esse aviso é obrigatório e vem na primeira linha da resposta final, antes de qualquer outro conteúdo**: sem ele, o usuário não sabe que a skill rodou incompleta.
+**Passo 0, antes de qualquer outro:** abrir com a ferramenta de leitura [references/docs-vivos.md](references/docs-vivos.md), na pasta desta skill, (inteiro). Se não existir, avisar o usuário em uma linha ("arquivo `references/docs-vivos.md` não encontrado: sigo só com o que está nesta skill") e seguir com os passos abaixo, sem inventar as regras que estariam nele. **Esse aviso é obrigatório e vem na primeira linha da resposta final, antes de qualquer outro conteúdo**: sem ele, o usuário não sabe que a skill rodou incompleta.
 
 Esta skill faz a **varredura completa** da documentação viva: não só o que a tarefa tocou, mas tudo que hoje é falso, inclusive o que envelheceu em tarefas anteriores. O usuário não deve precisar pedir "confere se os docs estão alinhados". Todo item que vai para ✅ Concluído passa por aqui; mover à mão pula a varredura.
 

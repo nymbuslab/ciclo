@@ -1,6 +1,8 @@
 # Documentos vivos e PROGRESSO.md
 
-Fonte única usada por `iniciar-sessao`, `salvar-contexto`, `concluir-tarefa` e `revisar-contexto`. Cada skill diz quais seções ler. Esta pasta não é uma skill.
+Regras usadas por `iniciar-sessao`, `salvar-contexto`, `concluir-tarefa` e `revisar-contexto`. Cada skill diz quais seções ler.
+
+Cada uma das quatro skills guarda uma cópia idêntica deste arquivo em `references/docs-vivos.md`, porque o instalador `npx skills` só copia o que está dentro da pasta de cada skill. Ao editar uma cópia, atualizar as outras três.
 
 Os comandos estão em sintaxe Bash (Git Bash no Windows). Em PowerShell, use o equivalente.
 

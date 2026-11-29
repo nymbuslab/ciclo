@@ -251,26 +251,35 @@ ciclo/
 │   ├── iniciar-sessao/
 │   │   ├── SKILL.md
 │   │   ├── references/
-│   │   │   └── criar-arquivos-base.md
+│   │   │   ├── criar-arquivos-base.md
+│   │   │   └── docs-vivos.md    ← regras compartilhadas (cópia idêntica nas 4)
 │   │   └── evals/
 │   │       └── evals.json
 │   ├── concluir-tarefa/
 │   │   ├── SKILL.md
+│   │   ├── references/
+│   │   │   └── docs-vivos.md
 │   │   └── evals/
 │   │       └── evals.json
 │   ├── salvar-contexto/
 │   │   ├── SKILL.md
+│   │   ├── references/
+│   │   │   └── docs-vivos.md
 │   │   └── evals/
 │   │       └── evals.json
-│   ├── revisar-contexto/
-│   │   ├── SKILL.md
-│   │   └── evals/
-│   │       └── evals.json
-│   └── _compartilhado/
-│       └── docs-vivos.md        ← fonte única de regras (lido por todas as 4)
+│   └── revisar-contexto/
+│       ├── SKILL.md
+│       ├── references/
+│       │   └── docs-vivos.md
+│       └── evals/
+│           └── evals.json
 ```
 
-A pasta `_compartilhado` não é uma skill — é arquivo de referência que as quatro leem. Quando instalar com `npx`, ela vai para `~/.claude/skills/_compartilhado/`, no mesmo nível.
+O `docs-vivos.md` guarda as regras que as quatro skills seguem (papéis dos documentos, leitura econômica, matriz do que revisar, regras do `PROGRESSO.md`). Cada skill leva a própria cópia em `references/` porque o `npx skills add` só instala o que está dentro da pasta de cada skill: uma pasta compartilhada fora delas fica para trás na instalação. As quatro cópias precisam ser idênticas. Para conferir:
+
+```bash
+md5sum skills/*/references/docs-vivos.md
+```
 
 ---
 
