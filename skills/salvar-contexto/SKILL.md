@@ -7,7 +7,7 @@ description: Grava um checkpoint leve da sessão na seção 🔄 Em Andamento do
 
 Checkpoint leve de trabalho **em meio** ou interrompido. Não fecha tarefa (isso é da `concluir-tarefa`), não valida build, não mexe em `CHANGELOG.md` nem em `ROADMAP.md` e não cria arquivos.
 
-**Passo 0, antes de qualquer outro:** abrir com a ferramenta de leitura [references/docs-vivos.md](references/docs-vivos.md), na pasta desta skill, (seções 3, 5 e 6). Se não existir, avisar o usuário em uma linha ("arquivo `references/docs-vivos.md` não encontrado: sigo só com o que está nesta skill") e seguir com os passos abaixo, sem inventar as regras que estariam nele. **Esse aviso é obrigatório e vem na primeira linha da resposta final, antes de qualquer outro conteúdo**: sem ele, o usuário não sabe que a skill rodou incompleta.
+**Passo 0, antes de qualquer outro:** abrir com a ferramenta de leitura [references/docs-vivos.md](references/docs-vivos.md), na pasta desta skill (seções 3, 5 e 6). Se não existir, avisar o usuário em uma linha ("arquivo `references/docs-vivos.md` não encontrado: sigo só com o que está nesta skill") e seguir com os passos abaixo, sem inventar as regras que estariam nele. **Esse aviso é obrigatório e vem na primeira linha da resposta final, antes de qualquer outro conteúdo**: sem ele, o usuário não sabe que a skill rodou incompleta.
 
 ## Passos
 
