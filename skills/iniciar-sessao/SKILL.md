@@ -7,7 +7,7 @@ description: Monta um briefing curto para retomar o trabalho num projeto com PRO
 
 Setup e briefing. Não implementa nada, não roda build, testes ou lint e não altera arquivos sem aprovação.
 
-**Passo 0, antes de qualquer outro:** abrir com a ferramenta de leitura `~/.claude/skills/_compartilhado/docs-vivos.md` (seções 1 a 5). Se não existir, avisar o usuário em uma linha ("arquivo compartilhado `_compartilhado/docs-vivos.md` não encontrado: sigo só com o que está nesta skill") e seguir com os passos abaixo, sem inventar as regras que estariam nele. **Esse aviso é obrigatório e vem na primeira linha da resposta final, antes de qualquer outro conteúdo**: sem ele, o usuário não sabe que a skill rodou incompleta.
+**Passo 0, antes de qualquer outro:** abrir com a ferramenta de leitura [references/docs-vivos.md](references/docs-vivos.md), na pasta desta skill (seções 1 a 5). Se não existir, avisar o usuário em uma linha ("arquivo `references/docs-vivos.md` não encontrado: sigo só com o que está nesta skill") e seguir com os passos abaixo, sem inventar as regras que estariam nele. **Esse aviso é obrigatório e vem na primeira linha da resposta final, antes de qualquer outro conteúdo**: sem ele, o usuário não sabe que a skill rodou incompleta.
 
 Esta skill faz **checagem por risco**: aponta documentos que podem estar desatualizados, sem auditá-los. A varredura completa é da `concluir-tarefa`.
 
