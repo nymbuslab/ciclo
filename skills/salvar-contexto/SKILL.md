@@ -44,7 +44,7 @@ Cruzar com o `git status`: arquivo modificado sem commit é pista forte de traba
 ```markdown
 ## 🔄 Em Andamento
 
-- [ ] <item formal que já estava aqui, preservado>
+- [ ] [<Frente>] <item formal que já estava aqui, preservado>
 
 **Checkpoint salvo em YYYY-MM-DD HH:MM**
 
@@ -69,13 +69,14 @@ Cruzar com o `git status`: arquivo modificado sem commit é pista forte de traba
 - Omitir seções vazias. Nada feito: não inventar entrega.
 - Sem próximo passo claro: `- Revisar o PROGRESSO.md e confirmar a próxima prioridade com o usuário.`
 - Preferir referência específica: arquivo, função, tela, fluxo.
+- O item formal leva a frente entre colchetes (seção 6.1 da referência), a mesma de `📋 Próximos Passos`, para a `concluir-tarefa` saber onde abrir os desdobramentos.
 
 Exemplo:
 
 ```markdown
 ## 🔄 Em Andamento
 
-- [ ] Integração do PIX no checkout
+- [ ] [Pagamentos] Integração do PIX no checkout
 
 **Checkpoint salvo em 2026-10-08 18:40**
 
