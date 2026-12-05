@@ -11,7 +11,7 @@ Revisão **ocasional** da documentação de contexto. Não audita código.
 - Checkpoint → `salvar-contexto`.
 - Fechar tarefa com varredura completa → `concluir-tarefa`.
 
-**Passo 0, antes de qualquer outro:** abrir com a ferramenta de leitura [references/docs-vivos.md](references/docs-vivos.md), na pasta desta skill (seções 1 a 5). Se não existir, avisar o usuário em uma linha ("arquivo `references/docs-vivos.md` não encontrado: sigo só com o que está nesta skill") e seguir com os passos abaixo, sem inventar as regras que estariam nele. **Esse aviso é obrigatório e vem na primeira linha da resposta final, antes de qualquer outro conteúdo**: sem ele, o usuário não sabe que a skill rodou incompleta.
+**Passo 0, antes de qualquer outro:** abrir com a ferramenta de leitura [references/docs-vivos.md](references/docs-vivos.md), na pasta desta skill (seções 1 a 6). Se não existir, avisar o usuário em uma linha ("arquivo `references/docs-vivos.md` não encontrado: sigo só com o que está nesta skill") e seguir com os passos abaixo, sem inventar as regras que estariam nele. **Esse aviso é obrigatório e vem na primeira linha da resposta final, antes de qualquer outro conteúdo**: sem ele, o usuário não sabe que a skill rodou incompleta.
 
 Esta skill faz **checagem por risco**: lê os documentos de contexto principais e só lê os demais docs vivos quando a matriz (seção 5 da referência) ou os sinais do git apontam risco. A varredura completa de todos os docs vivos é da `concluir-tarefa`.
 
@@ -52,6 +52,7 @@ Seguir a tabela da seção 3 da referência para `CLAUDE.md`/`AGENTS.md`, `PROGR
 
 - **ROADMAP × PROGRESSO:** o objetivo atual aparece nos Próximos Passos? Há P0 fora da fase? Item do roadmap sem tarefa nenhuma? Tarefa em andamento sem relação com a direção?
 - **PROGRESSO × git:** arquivos modificados batem com `🔄 Em Andamento`? Último commit indica entrega não registrada? Andamento ativo com working tree limpo?
+- **Formato do PROGRESSO:** segue a seção 6 da referência? Próximos Passos agrupados por frente, com tabela-resumo em dia e tarefas sem virar parágrafo? Concluído só com os últimos 30 dias? No formato antigo, propor a migração da seção 6.4, que só move texto.
 - **CHANGELOG × entregas:** marcos entregues registrados e em linguagem observável.
 - **Docs vivos:** as checagens da seção 4 da referência, com buscas `rg` por termos reais da mudança. Ocorrência em documento histórico não é erro.
 - **CLAUDE.md local × global:** o local repete regra global? Falta regra específica, comando, stack ou decisão? Env var com valor? Contradição com o global: o local prevalece, mas sinalizar.

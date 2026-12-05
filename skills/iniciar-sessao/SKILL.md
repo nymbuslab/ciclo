@@ -7,7 +7,7 @@ description: Monta um briefing curto para retomar o trabalho num projeto com PRO
 
 Setup e briefing. Não implementa nada, não roda build, testes ou lint e não altera arquivos sem aprovação.
 
-**Passo 0, antes de qualquer outro:** abrir com a ferramenta de leitura [references/docs-vivos.md](references/docs-vivos.md), na pasta desta skill (seções 1 a 5). Se não existir, avisar o usuário em uma linha ("arquivo `references/docs-vivos.md` não encontrado: sigo só com o que está nesta skill") e seguir com os passos abaixo, sem inventar as regras que estariam nele. **Esse aviso é obrigatório e vem na primeira linha da resposta final, antes de qualquer outro conteúdo**: sem ele, o usuário não sabe que a skill rodou incompleta.
+**Passo 0, antes de qualquer outro:** abrir com a ferramenta de leitura [references/docs-vivos.md](references/docs-vivos.md), na pasta desta skill (seções 1 a 5 e a 6.4). Se não existir, avisar o usuário em uma linha ("arquivo `references/docs-vivos.md` não encontrado: sigo só com o que está nesta skill") e seguir com os passos abaixo, sem inventar as regras que estariam nele. **Esse aviso é obrigatório e vem na primeira linha da resposta final, antes de qualquer outro conteúdo**: sem ele, o usuário não sabe que a skill rodou incompleta.
 
 Esta skill faz **checagem por risco**: aponta documentos que podem estar desatualizados, sem auditá-los. A varredura completa é da `concluir-tarefa`.
 
@@ -53,7 +53,7 @@ Máximo de 400 palavras, salvo quando houver proposta de criação de arquivos.
 <itens de 🔄 Em Andamento, ou "Nada em andamento.">
 
 ### Pendências priorizadas
-<P0/P1/P2, até 3 por grupo; "+N outros" se houver mais.>
+<a tabela-resumo das frentes, se houver; depois P0/P1/P2, até 3 por grupo, cada uma com a frente entre colchetes; "+N outros" se houver mais. PROGRESSO no formato antigo (seção 6.4): uma linha sugerindo a `revisar-contexto` para reorganizar.>
 
 ### Sugestão para iniciar
 <o item recomendado e o motivo, em uma frase.>
