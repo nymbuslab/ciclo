@@ -13,7 +13,7 @@ Os comandos estão em sintaxe Bash (Git Bash no Windows). Em PowerShell, use o e
 3. Leitura econômica
 4. Checagens de documento desatualizado
 5. Matriz: o que mudou → o que revisar
-6. Regras do PROGRESSO.md (frentes, subtarefas, arquivo do Concluído)
+6. Regras do PROGRESSO.md (seções por tipo, subtarefas, arquivo do Concluído)
 
 ---
 
@@ -49,7 +49,7 @@ Na dúvida, um documento com data no nome ou que descreve "o que foi feito" é h
 
 | Arquivo | Até 250 linhas | Acima de 250 linhas |
 |---|---|---|
-| `PROGRESSO.md` | inteiro | `🔄 Em Andamento` inteira, a tabela-resumo e as frentes com P0/P1 de `📋 Próximos Passos` (no formato antigo, os 10 primeiros itens), as últimas 20 linhas de `✅ Concluído`. `docs/progresso/` não se lê por padrão |
+| `PROGRESSO.md` | inteiro | `🔄 Em Andamento` inteira, a tabela-resumo e as tarefas P0/P1 de cada seção de `📋 Próximos Passos` (no formato antigo, os 10 primeiros itens), as últimas 20 linhas de `✅ Concluído`. `docs/progresso/` não se lê por padrão |
 | `CLAUDE.md` / `AGENTS.md` | inteiro | seções de stack, env vars, estrutura, schema, integrações, padrões, regras de desenvolvimento, comandos, skills do projeto, Context7 e decisões de arquitetura |
 | `ROADMAP.md` | inteiro | visão, objetivo atual, fases, prioridades P0/P1, fora de escopo, decisões de produto |
 | `CHANGELOG.md` | não ler por padrão | quando precisar, só os últimos marcos: `tail -100 CHANGELOG.md` |
@@ -113,56 +113,75 @@ Três seções obrigatórias, nesta ordem, e uma opcional antes do Concluído:
 ```
 
 - **🔄 Em Andamento:** o que está sendo feito agora, escrito **antes** de começar. Vazia: `_(nada no momento)_`.
-- **📋 Próximos Passos:** planejado e não iniciado, agrupado por frente (6.1). Nunca contém item já concluído.
+- **📋 Próximos Passos:** planejado e não iniciado, separado por tipo (6.1). Nunca contém item já concluído.
 - **📌 Decisões registradas:** o que foi avaliado e decidido que **não vira tarefa** (estado esperado, risco aceito, ideia descartada), para não ser levantado de novo a cada revisão. Uma linha por decisão, com a data.
 - **✅ Concluído:** ordem cronológica, mais recente por último, só os últimos 30 dias (6.3).
 
-### 6.1 Próximos Passos agrupados por frente
+### 6.1 Próximos Passos por tipo
 
-**Frente** é um assunto duradouro do projeto: módulo, integração ou linha de trabalho (ex.: "Agente de impressão", "Pagamentos", "Estoque e custos"). Tarefas da mesma frente ficam juntas, sob um `###` com o nome dela.
+Os Próximos Passos têm **quatro seções fixas, nesta ordem**. O tipo responde "que trabalho é este?". A **frente** (módulo ou assunto: "Pagamentos", "Agente de impressão") vira etiqueta entre colchetes em cada tarefa.
+
+| Seção | O que entra | Etiqueta |
+|---|---|---|
+| `### 🧪 Testes e conferências` | está pronto, falta conferir, homologar ou medir | `[Teste]` |
+| `### 🐞 Correções` | existe e funciona errado, inclusive defeito visual ou de texto | `[Correção]` |
+| `### ✨ Features e melhorias` | ainda não existe, ou funciona e vai evoluir | `[Feature]` |
+| `### 🔧 Operação e manutenção` | nenhum dos três: chaves, dados, infraestrutura, dependências, documentação | `[Operação]` |
 
 ```markdown
 ## 📋 Próximos Passos
 
-| Frente              | Abertas | Maior prioridade | Bloqueio                 |
-|---------------------|---------|------------------|--------------------------|
-| Agente de impressão | 3       | P2               | falta impressora de rede |
-| Pagamentos          | 1       | P1               | nenhum                   |
+| Tipo | Abertas | Maior prioridade | Bloqueio principal |
+|---|---|---|---|
+| 🧪 Testes e conferências | 1 | P2 | falta impressora de rede |
+| 🐞 Correções | 1 | P1 | nenhum |
+| ✨ Features e melhorias | 1 | P1 | chave de produção do provedor |
+| 🔧 Operação e manutenção | 0 | - | nenhum |
 
-### Agente de impressão
-> Contexto: [docs/agente.md](docs/agente.md) · versão atual 0.3.0
+### 🧪 Testes e conferências
 
-- [ ] **(P2) Impressora de Rede (TCP 9100)**
-  - [ ] Conferir papel e tampa pela rede
-  - [ ] Imprimir numa térmica real por Rede
+- [ ] **(P2) [Agente de impressão] Conferir a impressão por rede (TCP 9100)**
+  - [ ] Imprimir numa térmica real
   - Parado: não há impressora de rede para testar
-- [ ] **(P2) CSP na tela do app**
 
-### Pagamentos
-- [ ] **(P1) Webhook do PIX com idempotência** → `docs/pagamentos.md`
+### 🐞 Correções
+
+- [ ] **(P1) [Pedidos] Carrinho guardado mostra o preço antigo**
+  - [ ] Refazer os preços ao abrir e avisar o que mudou
+
+### ✨ Features e melhorias
+
+- [ ] **(P1) [Pagamentos] Webhook do PIX com idempotência** → `docs/pagamentos.md`
   - Depende de: chave de produção do provedor
+
+### 🔧 Operação e manutenção
+
+_(nada no momento)_
 ```
 
-- **Tabela-resumo** no topo: uma linha por frente, com o número de tarefas abertas, a maior prioridade e o bloqueio principal (ou "nenhum"). Atualizar sempre que uma tarefa abre, fecha ou muda de prioridade.
-- **Ordem:** frentes pela maior prioridade (P0 primeiro); dentro da frente, tarefas de P0 a P2.
-- **Linha de contexto** (opcional) logo abaixo do `###`: link para o doc da frente e o estado em poucas palavras.
-- **Tarefa:** a primeira linha leva só a prioridade `(P0)`, `(P1)` ou `(P2)` e o título em negrito. Embaixo, indentado com dois espaços:
+- **Tarefa com mais de um tipo é dividida**, uma parte em cada seção, com `Depende de:` ligando as duas quando a ordem importa.
+- **Teste que encontra defeito** abre item em 🐞 Correções. O defeito não fica escrito só dentro do item de teste.
+- **Correção ou feature pronta e ainda não conferida** sai da seção dela, vai para Concluído e abre a conferência em 🧪 Testes.
+- **Na dúvida:** o combinado não está sendo cumprido → correção; está sendo cumprido e se quer mais → feature; o código está pronto e falta ver funcionando → teste.
+- **As quatro seções existem sempre**, mesmo vazias, com `_(nada no momento)_`.
+- **Tabela-resumo** no topo: uma linha por tipo, com o número de tarefas abertas, a maior prioridade e o bloqueio principal (ou "nenhum"). Atualizar sempre que uma tarefa abre, fecha ou muda de prioridade. Projeto com até ~5 tarefas abertas pode dispensá-la.
+- **Ordem dentro da seção:** de P0 a P3; na mesma prioridade, tarefas da mesma frente juntas.
+- **Tarefa:** a primeira linha leva a prioridade `(P0)` a `(P3)`, a frente e o título, em negrito. Embaixo, indentado com dois espaços:
   - `- [ ]` uma por **subtarefa**: etapa que dá para marcar como feita;
   - `- Parado:` o motivo, quando há empecilho;
   - `- Depende de:` outra tarefa ou algo externo;
   - explicação longa (mais de 3 linhas) vai para o doc da feature, com link; o item não vira parágrafo.
-- **Projeto pequeno** (até ~5 tarefas abertas): pode dispensar a tabela e usar uma frente só, `### Geral`.
-- Frente sem tarefa aberta: apagar o `###` e a linha da tabela.
+- **Em Andamento** leva as duas etiquetas: `- [ ] [Correção] [Pedidos] ...`.
 
 ### 6.2 Fechar subtarefa e tarefa
 
-- **Subtarefa concluída:** marcar `[x]` no lugar e registrar uma linha em ✅ Concluído com a etiqueta da frente.
+- **Subtarefa concluída:** marcar `[x]` no lugar e registrar uma linha em ✅ Concluído com as etiquetas de tipo e frente.
 - **Tarefa concluída** (todas as subtarefas `[x]`, ou sem subtarefas): sair de Próximos Passos com uma linha própria em ✅ Concluído e atualizar a tabela-resumo.
-- Formato da linha em Concluído, com a frente entre colchetes no início:
+- Formato da linha em Concluído, com tipo e frente entre colchetes no início:
 
   ```markdown
-  - [x] [Agente de impressão] <descrição observável> — YYYY-MM-DD
-  - [x] [Pagamentos] <descrição observável> — YYYY-MM-DD (build OK, UI não validada)
+  - [x] [Teste] [Agente de impressão] <descrição observável> — YYYY-MM-DD
+  - [x] [Feature] [Pagamentos] <descrição observável> — YYYY-MM-DD (build OK, UI não validada)
   ```
 
 ### 6.3 Arquivo do Concluído
@@ -175,11 +194,13 @@ O `PROGRESSO.md` guarda em ✅ Concluído só os itens dos **últimos 30 dias**.
 
 ### 6.4 PROGRESSO no formato antigo
 
-PROGRESSO com Próximos Passos em lista solta (sem frentes) e mais de ~5 tarefas abertas, ou com Concluído acima de 30 dias: a `iniciar-sessao` avisa em uma linha e a `revisar-contexto` propõe a reorganização. A migração **só move texto, nunca apaga**: agrupa as tarefas por frente, quebra os parágrafos em subtarefas e linhas `Parado:`/`Depende de:`, leva as notas que não são tarefa para 📌 Decisões registradas e arquiva o Concluído antigo por trimestre. Sempre com preview e aprovação.
+São antigos: Próximos Passos em lista solta, Próximos Passos **agrupados por frente** (um `###` por módulo) e Concluído acima de 30 dias. A `iniciar-sessao` avisa em uma linha e a `revisar-contexto` propõe a reorganização. As outras skills continuam funcionando no formato que encontrarem e não misturam os dois.
+
+A migração **só move texto, nunca apaga**: distribui as tarefas nas quatro seções da 6.1, com a frente como etiqueta; divide a tarefa que mistura tipos; quebra os parágrafos em subtarefas e linhas `Parado:`/`Depende de:`; leva as notas que não são tarefa para 📌 Decisões registradas e o que já terminou para Concluído; arquiva o Concluído antigo por trimestre. Item já concluído mantém a etiqueta que tinha. No fim, conferir que toda tarefa aberta do arquivo anterior está no novo ou foi concluída com registro. Sempre com preview e aprovação.
 
 ### 6.5 Fechar uma etapa é abrir a seguinte
 
-Ao mover um item para Concluído, cada coisa que ele deixou em aberto vira tarefa ou subtarefa em Próximos Passos, **na frente a que pertence** (frente nova, se não houver):
+Ao mover um item para Concluído, cada coisa que ele deixou em aberto vira tarefa ou subtarefa em Próximos Passos, **na seção do tipo certo e com a etiqueta da frente** (falta conferir → Testes; defeito → Correções; etapa seguinte → Features):
 
 - etapa seguinte de trabalho em partes ("2/4" implica 3/4 e 4/4);
 - frases como "próxima fase", "falta", "fica para depois", "adiado";
@@ -197,6 +218,7 @@ Antes de abrir item, conferir se já existe equivalente em Próximos Passos; des
 # Progresso do Projeto
 
 > Detalhes de implementação ficam em `CLAUDE.md`/`AGENTS.md`. Aqui entram apenas etapas.
+> Formato: Próximos Passos em quatro seções por tipo, com a frente entre colchetes. Em Andamento e Concluído levam `[Tipo] [Frente]`.
 
 ## 🔄 Em Andamento
 
@@ -204,8 +226,21 @@ _(nada no momento)_
 
 ## 📋 Próximos Passos
 
-### Geral
-- [ ] **(P0) <primeira tarefa>**
+### 🧪 Testes e conferências
+
+_(nada no momento)_
+
+### 🐞 Correções
+
+_(nada no momento)_
+
+### ✨ Features e melhorias
+
+- [ ] **(P0) [<Frente>] <primeira tarefa>**
+
+### 🔧 Operação e manutenção
+
+_(nada no momento)_
 
 ## ✅ Concluído
 

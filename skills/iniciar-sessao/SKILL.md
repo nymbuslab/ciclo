@@ -53,7 +53,7 @@ Máximo de 400 palavras, salvo quando houver proposta de criação de arquivos.
 <itens de 🔄 Em Andamento, ou "Nada em andamento.">
 
 ### Pendências priorizadas
-<a tabela-resumo das frentes, se houver; depois P0/P1/P2, até 3 por grupo, cada uma com a frente entre colchetes; "+N outros" se houver mais. PROGRESSO no formato antigo (seção 6.4): uma linha sugerindo a `revisar-contexto` para reorganizar.>
+<a tabela-resumo por tipo, se houver; depois Testes, Correções, Features e Operação, até 3 por tipo, com prioridade e frente entre colchetes; "+N outros" se houver mais. PROGRESSO no formato antigo (seção 6.4): uma linha sugerindo a `revisar-contexto` para reorganizar.>
 
 ### Sugestão para iniciar
 <o item recomendado e o motivo, em uma frase.>

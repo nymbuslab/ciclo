@@ -58,7 +58,7 @@ Na seção `🔄 Em Andamento` do `PROGRESSO.md` (ler conforme a seção 3 da re
 
 ## 4. Bloco de conclusão
 
-Formato da seção 6.2 da referência: `[Frente]` no início, descrição observável, data `YYYY-MM-DD` e ressalva se houver.
+Formato da seção 6.2 da referência: `[Tipo] [Frente]` no início, descrição observável, data `YYYY-MM-DD` e ressalva se houver.
 
 ## 5. Varredura completa
 
@@ -73,7 +73,7 @@ Repositório muito grande (mais de ~40 docs vivos): ler inteiros os que a matriz
 
 ## 6. Desdobramentos
 
-Aplicar "Fechar uma etapa é abrir a seguinte" (seção 6.5 da referência) ao bloco do passo 4. Cada achado vira tarefa ou subtarefa em `📋 Próximos Passos`, **na frente a que pertence**, com prioridade e motivo de estar parado. Sem desdobramento: dizer isso no preview.
+Aplicar "Fechar uma etapa é abrir a seguinte" (seção 6.5 da referência) ao bloco do passo 4. Cada achado vira tarefa ou subtarefa em `📋 Próximos Passos`, **na seção do tipo certo** (falta conferir → 🧪 Testes; defeito → 🐞 Correções; etapa seguinte → ✨ Features; o resto → 🔧 Operação), com a frente entre colchetes, prioridade e motivo de estar parado. Implementação que fecha sem conferência no ambiente final abre item em 🧪 Testes. Sem desdobramento: dizer isso no preview.
 
 Conferir também o arquivo do Concluído (seção 6.3): itens com mais de 30 dias em `✅ Concluído` entram no preview para mudar para `docs/progresso/concluido-AAAA-TN.md`.
 
@@ -84,9 +84,9 @@ Mostrar antes de gravar:
 ```markdown
 **Regras compartilhadas:** <"lidas" ou "NÃO ENCONTRADAS: rodou só com o que está nesta skill">
 **Fechar:** <item que sai de 🔄 Em Andamento>
-**Concluído:** - [x] [Pagamentos] <descrição> — 2026-10-08
+**Concluído:** - [x] [Feature] [Pagamentos] <descrição> — 2026-10-08
 **Próximos Passos novos:**
-- Pagamentos → - [ ] **(P1) <item>** · Parado: <por que está aberto>
+- 🧪 Testes → - [ ] **(P1) [Pagamentos] <item>** · Parado: <por que está aberto>
 (ou: nenhum desdobramento)
 **Tabela-resumo:** <linhas que mudam, ou "sem mudança">
 **Arquivo do Concluído:** <N itens anteriores a AAAA-MM-DD → docs/progresso/concluido-AAAA-TN.md, ou "nada a arquivar">
@@ -103,7 +103,7 @@ Preview sem a lista de docs conferidos está incompleto. Perguntar:
 
 ## 8. Gravar no PROGRESSO.md
 
-Após aprovação: tirar o item de `🔄 Em Andamento`, junto com o checkpoint da `salvar-contexto` se ele tratava só dessa tarefa (vazia → `_(nada no momento)_`), acrescentar ao fim de `✅ Concluído`, tirar de `📋 Próximos Passos` se estava lá (subtarefa: marcar `[x]` no lugar), acrescentar os itens do passo 6 na frente certa, atualizar a tabela-resumo e mover para o arquivo trimestral os itens com mais de 30 dias. Não mexer no resto.
+Após aprovação: tirar o item de `🔄 Em Andamento`, junto com o checkpoint da `salvar-contexto` se ele tratava só dessa tarefa (vazia → `_(nada no momento)_`), acrescentar ao fim de `✅ Concluído`, tirar de `📋 Próximos Passos` se estava lá (subtarefa: marcar `[x]` no lugar), acrescentar os itens do passo 6 na seção certa, atualizar a tabela-resumo e mover para o arquivo trimestral os itens com mais de 30 dias. Não mexer no resto.
 
 ## 9. CHANGELOG.md (opcional)
 
@@ -130,5 +130,5 @@ Ocorrência que sobrar de propósito (histórico) é registrada na resposta fina
 - Não criar `CHANGELOG.md` nem inventar marco.
 - Não mover item se a validação falhou, nem fechar item ambíguo sem perguntar.
 - `ROADMAP.md` só muda quando uma linha de trabalho de produto foi entregue, cancelada, repriorizada ou criada.
-- Não reorganizar o `PROGRESSO.md` inteiro nem reescrever documentos inteiros. Migrar um PROGRESSO no formato antigo para frentes é da `revisar-contexto` (seção 6.4); arquivar o Concluído antigo (seção 6.3) faz parte desta skill.
+- Não reorganizar o `PROGRESSO.md` inteiro nem reescrever documentos inteiros. Migrar um PROGRESSO no formato antigo para as seções por tipo é da `revisar-contexto` (seção 6.4); arquivar o Concluído antigo (seção 6.3) faz parte desta skill.
 - Não deixar para "uma revisão depois" o que já está desatualizado.
