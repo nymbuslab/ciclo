@@ -52,7 +52,7 @@ Seguir a tabela da seção 3 da referência para `CLAUDE.md`/`AGENTS.md`, `PROGR
 
 - **ROADMAP × PROGRESSO:** o objetivo atual aparece nos Próximos Passos? Há P0 fora da fase? Item do roadmap sem tarefa nenhuma? Tarefa em andamento sem relação com a direção?
 - **PROGRESSO × git:** arquivos modificados batem com `🔄 Em Andamento`? Último commit indica entrega não registrada? Andamento ativo com working tree limpo?
-- **Formato do PROGRESSO:** segue a seção 6 da referência? Próximos Passos agrupados por frente, com tabela-resumo em dia e tarefas sem virar parágrafo? Concluído só com os últimos 30 dias? No formato antigo, propor a migração da seção 6.4, que só move texto.
+- **Formato do PROGRESSO:** segue a seção 6 da referência? Próximos Passos nas quatro seções por tipo, com a frente entre colchetes, tabela-resumo em dia e tarefas sem virar parágrafo? Há defeito escondido dentro de item de teste, ou tarefa que mistura tipos? Concluído só com os últimos 30 dias? No formato antigo, propor a migração da seção 6.4, que só move texto.
 - **CHANGELOG × entregas:** marcos entregues registrados e em linguagem observável.
 - **Docs vivos:** as checagens da seção 4 da referência, com buscas `rg` por termos reais da mudança. Ocorrência em documento histórico não é erro.
 - **CLAUDE.md local × global:** o local repete regra global? Falta regra específica, comando, stack ou decisão? Env var com valor? Contradição com o global: o local prevalece, mas sinalizar.
@@ -69,7 +69,7 @@ Sem exagero: se está coerente, dizer que está coerente.
 
 **Ajustes de texto:** arquivo, seção, motivo e mudança em linguagem simples. Nada é aplicado sem aprovação.
 
-**Itens de Próximos Passos:** achado que é **trabalho pendente** (decisão não tomada, lacuna recorrente, item de roadmap sem tarefa, divergência git × PROGRESSO que exige investigação) vira item proposto, com prioridade, seguindo a seção 6 da referência. Texto desatualizado é ajuste, não item. Conferir duplicidade antes.
+**Itens de Próximos Passos:** achado que é **trabalho pendente** (decisão não tomada, lacuna recorrente, item de roadmap sem tarefa, divergência git × PROGRESSO que exige investigação) vira item proposto, com tipo, frente e prioridade, seguindo a seção 6 da referência. Texto desatualizado é ajuste, não item. Conferir duplicidade antes.
 
 ## Formato da resposta
 
@@ -97,7 +97,7 @@ Máximo de 600 palavras:
 - `<arquivo>` — <mudança e motivo>.
 
 ### Itens propostos para Próximos Passos
-- (P1) <item> — <motivo>.
+- <Tipo> → (P1) [<Frente>] <item> — <motivo>.
 (ou: "Nenhum achado desta revisão virou item novo.")
 
 ### Docs conferidos
@@ -118,7 +118,7 @@ Exemplo de trecho preenchido:
 - `CLAUDE.md` local repete a regra global de não commitar sem pedir.
 
 ### Itens propostos para Próximos Passos
-- (P1) Decidir se o "App do garçom" continua P0 ou sai do roadmap — o roadmap e o progresso discordam desde a fase 2.
+- 🔧 Operação → (P1) [Roadmap] Decidir se o "App do garçom" continua P0 ou sai do roadmap — o roadmap e o progresso discordam desde a fase 2.
 ```
 
 Encerrar perguntando:

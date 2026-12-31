@@ -235,8 +235,8 @@ you: fecha essa tarefa
 **Fechar:** Integração do PIX no checkout — 2026-10-08
 
 **Próximos Passos novos abertos:**
-- Pagamentos → (P1) Teste E2E do PIX entre restaurante e banco
-- Equipe → (P1) Rollout desligável de Equipe — era P0, agora PIX saiu
+- 🧪 Testes → (P1) [Pagamentos] Teste E2E do PIX entre restaurante e banco
+- 🔧 Operação → (P1) [Equipe] Rollout desligável de Equipe — era P0, agora PIX saiu
 ```
 
 ---
@@ -245,26 +245,45 @@ you: fecha essa tarefa
 
 As quatro skills seguem o mesmo formato (regra completa na seção 6 do `docs-vivos.md`):
 
-- **Próximos Passos agrupados por frente.** Frente é um assunto duradouro do projeto ("Agente de impressão", "Pagamentos"). Uma tabela-resumo no topo mostra, por frente, quantas tarefas estão abertas, a maior prioridade e o bloqueio.
-- **Tarefa com subtarefas.** A primeira linha leva prioridade e título; embaixo, indentado, ficam as subtarefas (`- [ ]`) e as linhas `Parado:` e `Depende de:`. Explicação longa vai para o doc da feature, com link.
+- **Próximos Passos em quatro seções por tipo**, sempre nesta ordem:
+
+  | Seção | O que entra |
+  |---|---|
+  | 🧪 Testes e conferências | está pronto, falta conferir |
+  | 🐞 Correções | funciona errado |
+  | ✨ Features e melhorias | ainda não existe ou vai evoluir |
+  | 🔧 Operação e manutenção | chaves, dados, infraestrutura, documentação |
+
+  Uma tabela-resumo no topo mostra, por tipo, quantas tarefas estão abertas, a maior prioridade e o bloqueio.
+- **Frente como etiqueta.** O módulo ou assunto ("Pagamentos", "Agente de impressão") vai entre colchetes em cada tarefa.
+- **Tarefa misturada é dividida.** Defeito achado em teste vira item em Correções; correção pronta abre a conferência em Testes.
+- **Tarefa com subtarefas.** A primeira linha leva prioridade, frente e título; embaixo, indentado, ficam as subtarefas (`- [ ]`) e as linhas `Parado:` e `Depende de:`. Explicação longa vai para o doc da feature, com link.
 - **📌 Decisões registradas** (opcional): o que já foi decidido que não vira tarefa.
-- **Concluído só com os últimos 30 dias**, cada linha com `[Frente]` no início. O resto vai para `docs/progresso/concluido-AAAA-TN.md`, um arquivo por trimestre.
+- **Concluído só com os últimos 30 dias**, cada linha com `[Tipo] [Frente]` no início. O resto vai para `docs/progresso/concluido-AAAA-TN.md`, um arquivo por trimestre.
 
 ```markdown
 ## 📋 Próximos Passos
 
-| Frente              | Abertas | Maior prioridade | Bloqueio                 |
-|---------------------|---------|------------------|--------------------------|
-| Agente de impressão | 2       | P2               | falta impressora de rede |
+### 🧪 Testes e conferências
 
-### Agente de impressão
-- [ ] **(P2) Impressora de Rede (TCP 9100)**
-  - [ ] Conferir papel e tampa pela rede
+- [ ] **(P2) [Agente de impressão] Conferir a impressão por rede (TCP 9100)**
+  - [ ] Imprimir numa térmica real
   - Parado: não há impressora de rede para testar
-- [ ] **(P2) CSP na tela do app**
+
+### 🐞 Correções
+
+- [ ] **(P1) [Pedidos] Carrinho guardado mostra o preço antigo**
+
+### ✨ Features e melhorias
+
+- [ ] **(P1) [Pagamentos] Webhook do PIX com idempotência**
+
+### 🔧 Operação e manutenção
+
+_(nada no momento)_
 ```
 
-PROGRESSO no formato antigo (lista solta) continua funcionando: a `iniciar-sessao` avisa e a `revisar-contexto` propõe a migração, que só move texto e nunca apaga.
+PROGRESSO no formato antigo (lista solta ou agrupado por frente) continua funcionando: a `iniciar-sessao` avisa e a `revisar-contexto` propõe a migração, que só move texto e nunca apaga.
 
 ---
 
